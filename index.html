@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EliteChat — แชท & แชร์หน้าจอ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div id="setup">
+    <div class="card">
+      <h1>EliteChat</h1>
+      <input type="text" id="username" placeholder="ชื่อของคุณ" maxlength="15" />
+      <input type="text" id="room" placeholder="รหัสห้อง" maxlength="10" />
+      <button onclick="joinRoom()">เข้าร่วมห้อง</button>
+    </div>
+  </div>
+
+  <div id="chat" style="display:none;">
+    <div class="sidebar">
+      <div class="header">
+        <h2>EliteChat</h2>
+        <div id="room-id"></div>
+      </div>
+      <div id="messages"></div>
+      <div class="input-area">
+        <input type="text" id="msg-input" placeholder="พิมพ์ข้อความ..." />
+        <button onclick="sendMessage()">ส่ง</button>
+      </div>
+    </div>
+
+    <div class="video-area">
+      <div class="local-video">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <button id="shareBtn" onclick="toggleScreenShare()">แชร์หน้าจอ</button>
+      </div>
+      <div class="remote-video">
+        <video id="remoteVideo" autoplay playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
